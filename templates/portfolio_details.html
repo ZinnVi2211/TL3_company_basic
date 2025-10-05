@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% load static %}
+{% block body_block %}
+<main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title accent-background">
+        <div class="container d-lg-flex justify-content-between align-items-center">
+            <h1 class="mb-2 mb-lg-0">{{ project.name }}</h1>
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a href="{% url 'index' %}">Home</a></li>
+                    <li class="current">Portfolio Details</li>
+                </ol>
+            </nav>
+        </div>
+    </div><!-- End Page Title -->
+
+    <!-- Portfolio Details Section -->
+    <section id="portfolio-details" class="portfolio-details section">
+
+        <div class="container" data-aos="fade-up">
+
+            <!-- Slider cho ảnh của project -->
+            <div class="portfolio-details-slider swiper init-swiper">
+                <script type="application/json" class="swiper-config">
+                    {
+                        "loop": true,
+                        "speed": 600,
+                        "autoplay": {
+                            "delay": 5000
+                        },
+                        "slidesPerView": "auto",
+                        "navigation": {
+                            "nextEl": ".swiper-button-next",
+                            "prevEl": ".swiper-button-prev"
+                        },
+                        "pagination": {
+                            "el": ".swiper-pagination",
+                            "type": "bullets",
+                            "clickable": true
+                        }
+                    }
+                </script>
+
+                <div class="swiper-wrapper align-items-center">
+                    {% if images %}
+                    {% for img in images %}
+                    <div class="swiper-slide">
+                        <img src="{{ img.image }}" alt=""
+                             style="width: 300px; height: 400px; object-fit: cover; object-position: center;">
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <div class="swiper-slide">
+                        <img src="{{ project.image }}" alt=""
+                             style="width: 300px; height: 400px; object-fit: cover; object-position: center;">
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+
+            <!-- Thông tin chi tiết -->
+            <div class="row justify-content-between gy-4 mt-4">
+
+                <div class="col-lg-8" data-aos="fade-up">
+                    <div class="portfolio-description">
+                        <h2>{{ project.name }}</h2>
+                        <p>{{ project.content }}</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="portfolio-info">
+                        <h3>Project information</h3>
+                        <ul>
+                            <li><strong>Category</strong>: Web Design</li>
+                            <li><strong>Client</strong>: ASUS Company</li>
+                            <li><strong>Project date</strong>: 01 March, 2020</li>
+                            <li><strong>Project URL</strong>: <a href="#" target="_blank">web.example.com</a></li>
+                            <li><a href="{{ project.url }}" class="btn-visit align-self-start" target="_blank">Visit
+                                Website</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section><!-- /Portfolio Details Section -->
+
+</main>
+{% endblock %}
